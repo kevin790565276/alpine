@@ -54,12 +54,7 @@ cat << 'JSON' > ~/.config/fastfetch/config.jsonc
 JSON
 
 # 6. 内嵌创建 /usr/local/bin/alpine 快捷命令脚本
-cat << 'ALPINE' > /usr/local/bin/alpine
-#!/bin/sh
-echo -e "\033[36m欢迎使用 Alpine 特调菜单\033[0m"
-# 在这里粘贴或编写你原本 alpine.sh 的具体功能代码
-ALPINE
-
+wget -O /usr/local/bin/alpine https://raw.githubusercontent.com/kevin790565276/alpine/main/alpine.sh
 chmod +x /usr/local/bin/alpine
 
 # 7. 清空默认欢迎语，写入全局登录脚本
