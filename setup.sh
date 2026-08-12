@@ -62,12 +62,12 @@ ALPINE
 
 chmod +x /usr/local/bin/alpine
 
-# 7. 清空默认欢迎语并配置登录自动运行
+# 7. 清空默认欢迎语，写入全局登录脚本
 > /etc/motd
-grep -q "fastfetch" ~/.profile || cat << 'PROF' >> ~/.profile
+cat << 'PROF' > /etc/profile.d/welcome.sh
 fastfetch
 echo ""
-echo -e "\033[36m欢迎使用 Alpine 特调版\033[0m"
+echo -e "\033[36m欢迎使用 Alpine 3.22 特调版\033[0m"
 echo -e "\033[33m您可以输入 alpine 来做你需要的事\033[0m"
 PROF
 EOF
