@@ -68,7 +68,7 @@ chmod +x /usr/local/bin/alpine
 cat << 'PROF' > /etc/profile.d/welcome.sh
 fastfetch
 echo ""
-echo -e "\033[36m欢迎使用 Alpine 3.22 特调版\033[0m"
+echo -e "\033[36m欢迎使用 Alpine 特调版\033[0m"
 echo -e "\033[33m您可以输入 alpine 来做你需要的事\033[0m"
 PROF
 
