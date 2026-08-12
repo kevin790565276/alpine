@@ -1,7 +1,7 @@
-cat << 'EOF' > setup.sh
 #!/bin/sh
-# 1. 开启社区源并安装依赖
-sed -i 's/^#\(.*community\)/\1/' /etc/apk/repositories && apk update
+# 1. 开启 community 源并安装依赖
+sed -i 's/^#\(.*community\)/\1/' /etc/apk/repositories
+apk update
 apk add fastfetch figlet
 
 # 2. 创建配置目录
@@ -32,7 +32,12 @@ awk '
 cat << 'JSON' > ~/.config/fastfetch/config.jsonc
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-  "logo": { "type": "file", "source": "/root/logo.txt", "position": "top", "padding": { "top": 0, "left": 0 } },
+  "logo": {
+    "type": "file",
+    "source": "/root/logo.txt",
+    "position": "top",
+    "padding": { "top": 0, "left": 0 }
+  },
   "display": { "separator": "  " },
   "modules": [
     "title",
@@ -45,24 +50,26 @@ cat << 'JSON' > ~/.config/fastfetch/config.jsonc
     { "type": "wm", "key": "WM:", "keyColor": "cyan" },
     { "type": "terminal", "key": "Terminal:", "keyColor": "cyan" },
     { "type": "cpu", "key": "CPU:", "keyColor": "cyan" },
-    { "type": "memory", "key": "Memory:", "keyColor": "cyan" },
-    { "type": "disk", "key": "Disk (/):", "keyColor": "cyan" },
+    "memory",
+    "disk",
     "break",
     "colors"
   ]
 }
 JSON
 
-# 6. 内嵌创建 /usr/local/bin/alpine 快捷命令脚本
+# 6. 下载并绑定 alpine 快捷命令
 wget -O /usr/local/bin/alpine https://raw.githubusercontent.com/kevin790565276/alpine/main/alpine.sh
 chmod +x /usr/local/bin/alpine
 
-# 7. 清空默认欢迎语，写入全局登录脚本
+# 7. 清空 MOTD 并写入 Profile 登录配置
 > /etc/motd
+
 cat << 'PROF' > /etc/profile.d/welcome.sh
 fastfetch
 echo ""
 echo -e "\033[36m欢迎使用 Alpine 3.22 特调版\033[0m"
 echo -e "\033[33m您可以输入 alpine 来做你需要的事\033[0m"
 PROF
-EOF
+
+chmod +x /etc/profile.d/welcome.sh
