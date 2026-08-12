@@ -53,11 +53,14 @@ cat << 'JSON' > ~/.config/fastfetch/config.jsonc
 }
 JSON
 
-# 6. 关联同目录下的 alpine.sh 为全局快捷命令
-if [ -f "./alpine.sh" ]; then
-  cp ./alpine.sh /usr/local/bin/alpine
-  chmod +x /usr/local/bin/alpine
-fi
+# 6. 内嵌创建 /usr/local/bin/alpine 快捷命令脚本
+cat << 'ALPINE' > /usr/local/bin/alpine
+#!/bin/sh
+echo -e "\033[36m欢迎使用 Alpine 特调菜单\033[0m"
+# 在这里粘贴或编写你原本 alpine.sh 的具体功能代码
+ALPINE
+
+chmod +x /usr/local/bin/alpine
 
 # 7. 清空默认欢迎语并配置登录自动运行
 > /etc/motd
