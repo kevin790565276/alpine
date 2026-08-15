@@ -40,12 +40,11 @@ awk '
   print out
 }' ~/logo_raw.txt > ~/logo.txt
 
-# 5. 生成 fastfetch 配置文件（绿色分隔线 + 青绿配色 + 无底色块）
+# 5. 生成 fastfetch 配置文件
 cat << 'JSON' > ~/.config/fastfetch/config.jsonc
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "type": "file",
     "source": "/root/logo.txt",
     "position": "top",
     "padding": { "top": 0, "left": 0 }
