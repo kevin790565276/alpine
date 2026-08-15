@@ -40,19 +40,13 @@ awk '
   print out
 }' ~/logo_raw.txt > ~/logo.txt
 
-# 5. 生成 fastfetch 配置文件（纯信息展示）
+# 5. 生成配置文件（完全移除 logo 节点）
 cat << 'JSON' > ~/.config/fastfetch/config.jsonc
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-  "logo": {
-    "type": "none"
-  },
   "display": {
     "separator": "  ",
-    "color": {
-      "keys": "cyan",
-      "output": "green"
-    }
+    "color": { "keys": "cyan", "output": "green" }
   },
   "modules": [
     { "type": "title", "color": { "user": "cyan", "at": "cyan", "host": "cyan" } },
@@ -71,15 +65,13 @@ JSON
 wget -O /usr/local/bin/alpine https://raw.githubusercontent.com/kevin790565276/alpine/main/alpine.sh
 chmod +x /usr/local/bin/alpine
 
-# 7. 清空 MOTD 并写入 Profile 登录脚本
+# 7. 登录脚本
 > /etc/motd
-
 cat << 'PROF' > /etc/profile.d/welcome.sh
 [ -f /root/logo.txt ] && cat /root/logo.txt
-fastfetch
+fastfetch --logo none
 echo ""
-echo -e "\033[36m欢迎使用 Alpine 3.22 特调版\033[0m"
+echo -e "\033[36m欢迎使用 Alpine 特调版\033[0m"
 echo -e "\033[33m您可以输入 alpine 来做你需要的事\033[0m"
 PROF
-
 chmod +x /etc/profile.d/welcome.sh
