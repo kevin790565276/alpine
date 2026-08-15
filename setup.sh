@@ -40,14 +40,12 @@ awk '
   print out
 }' ~/logo_raw.txt > ~/logo.txt
 
-# 5. 生成 fastfetch 配置文件
+# 5. 生成 fastfetch 配置文件（纯信息展示）
 cat << 'JSON' > ~/.config/fastfetch/config.jsonc
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "source": "/root/logo.txt",
-    "position": "top",
-    "padding": { "top": 0, "left": 0 }
+    "type": "none"
   },
   "display": {
     "separator": "  ",
@@ -77,9 +75,10 @@ chmod +x /usr/local/bin/alpine
 > /etc/motd
 
 cat << 'PROF' > /etc/profile.d/welcome.sh
+[ -f /root/logo.txt ] && cat /root/logo.txt
 fastfetch
 echo ""
-echo -e "\033[36m欢迎使用 Alpine 特调版\033[0m"
+echo -e "\033[36m欢迎使用 Alpine 3.22 特调版\033[0m"
 echo -e "\033[33m您可以输入 alpine 来做你需要的事\033[0m"
 PROF
 
